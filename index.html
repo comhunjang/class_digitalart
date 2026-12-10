@@ -4,22 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>디지털 아트 모둠 소개</title>
+<meta name="claude:search" content="모둠명, 모둠원, 역할별 이름을 입력하고 복사하기 버튼을 누르면 정해진 형식의 글이 클립보드에 복사되는 간단한 입력 도구입니다. 모둠명 줄은 굵은 글씨로 복사되고, 팀장·디자이너·프로그래머·포토그래퍼 역할이 미리 적혀 있어 이름만 넣으면 됩니다. 태블릿에서 쓰기 좋게 큰 입력창과 큰 버튼으로 되어 있으며, 어두운 초록 배경에 반짝이는 크리스마스 전구와 떨어지는 눈송이가 있는 크리스마스 테마이고, 복사한 내용을 패들렛(Padlet)에 붙여넣기 하는 용도입니다.">
 <style>
 :root{--bg:#0f2a22;--card:#fffaf0;--ink:#22262e;--sub:#5d6670;--line:#d9cdb4;--pri:#c8102e;--pri-d:#9e0c24;--ok:#1a7f4b;--warn:#b42318}
 
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#1d4a3a 0,#0f2a22 55%,#08181a 100%) fixed;color:var(--ink);overflow-x:hidden;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.5}
+html{background:#08181a;min-height:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1d4a3a 0,#0f2a22 55%,#08181a 100%) fixed;color:var(--ink);overflow-x:hidden;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.5}
 .wrap{max-width:760px;margin:0 auto;padding:60px 16px 48px;position:relative;z-index:2}
 h1{font-size:28px;margin:8px 0 4px;color:#fff;text-shadow:0 0 12px #ffd24a,0 0 26px #ff3b4e}
 .lead{color:#f3e9c6;margin:0 0 20px;font-size:16px}
 .card{background:var(--card);border:3px solid #d4a72c;border-radius:18px;padding:20px;box-shadow:0 0 22px rgba(255,210,74,.45)}
-label{display:block;font-weight:700;margin:16px 0 6px}
+label,.grp{display:block;font-weight:700;margin:16px 0 6px}
 label:first-of-type{margin-top:0}
-input,textarea{width:100%;font:inherit;font-size:20px;color:var(--ink);background:#fffdf7;border:2px solid var(--line);border-radius:12px;padding:14px;-webkit-appearance:none;appearance:none}
-textarea{min-height:200px;resize:vertical}
-input::placeholder,textarea::placeholder{font-size:17px;line-height:1.5}
-input:focus,textarea:focus{outline:none;border-color:var(--pri)}
-.hint{font-size:15px;color:var(--sub);margin:4px 0 0}
+.role{margin-top:12px}
+.role label{margin:0 0 4px;font-size:17px;color:#7a1224}
+input{width:100%;font:inherit;font-size:20px;color:var(--ink);background:#fffdf7;border:2px solid var(--line);border-radius:12px;padding:14px;-webkit-appearance:none;appearance:none}
+input::placeholder{font-size:17px;color:#9aa1ab}
+input:focus{outline:none;border-color:var(--pri)}
+.rolebox{background:#fff3df;border:2px solid var(--line);border-radius:14px;padding:4px 14px 16px;margin-top:6px}
+.extra{display:flex;gap:8px;align-items:center;margin-top:12px}
+.extra input:first-child{flex:1.2}
+.extra input:nth-child(2){flex:1}
+.extra .x{min-height:52px;width:52px;padding:0;font-size:20px;background:transparent;color:var(--sub);border:2px solid var(--line);flex:none}
+#add{margin-top:14px;min-height:52px;font-size:18px;background:transparent;color:var(--pri);border:2px dashed var(--pri);width:100%}
+.hint{font-size:15px;color:var(--sub);margin:8px 0 0}
 .btns{display:flex;gap:12px;margin-top:20px}
 button{font:inherit;font-weight:700;font-size:20px;border-radius:14px;border:0;min-height:60px;padding:0 20px;cursor:pointer;touch-action:manipulation}
 #copy{flex:1;background:var(--pri);color:#fff;border:2px solid #f0c64a;box-shadow:0 0 14px rgba(255,59,78,.6)}
@@ -56,9 +65,16 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:1
     <label for="members">모둠원</label>
     <input id="members" type="text" autocomplete="off" placeholder="예) 김하나, 이둘, 박셋, 최넷">
 
-    <label for="roles">역할분담</label>
-    <textarea id="roles" placeholder="예)&#10;팀장(기획) : &#10;디자이너(작품 디자인) : &#10;프로그래머 : &#10;포토그래퍼 : &#10;※ 모둠에 따라 역할을 추가할 수 있습니다."></textarea>
-    <p class="hint">줄바꿈은 그대로 복사됩니다.</p>
+    <div class="grp">역할분담 <span style="font-weight:400;font-size:15px;color:var(--sub)">(역할 옆 칸에 이름을 적어요)</span></div>
+    <div class="rolebox">
+      <div class="role"><label for="r1">팀장(기획)</label><input id="r1" class="rn" data-role="팀장(기획)" type="text" autocomplete="off" placeholder="이름"></div>
+      <div class="role"><label for="r2">디자이너(작품 디자인, 발표자료 제작 등)</label><input id="r2" class="rn" data-role="디자이너(작품 디자인, 발표자료 제작 등)" type="text" autocomplete="off" placeholder="이름"></div>
+      <div class="role"><label for="r3">프로그래머</label><input id="r3" class="rn" data-role="프로그래머" type="text" autocomplete="off" placeholder="이름"></div>
+      <div class="role"><label for="r4">포토그래퍼(활동 사진 찍고 내용 작성)</label><input id="r4" class="rn" data-role="포토그래퍼(활동 사진 찍고 내용 작성)" type="text" autocomplete="off" placeholder="이름"></div>
+      <div id="extras"></div>
+      <button id="add" type="button">＋ 역할 추가</button>
+    </div>
+    <p class="hint">※ 모둠에 따라 역할을 추가할 수 있습니다.</p>
 
     <div class="btns">
       <button id="copy" type="button">복사하기</button>
@@ -74,31 +90,61 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:1
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var team=$('team'),members=$('members'),roles=$('roles'),preview=$('preview'),msg=$('msg');
+  var team=$('team'),members=$('members'),extras=$('extras'),preview=$('preview'),msg=$('msg');
+  var fixed=[].slice.call(document.querySelectorAll('.rn'));
   var timer;
 
-  function build(){
-    return '1. 모둠명 : '+team.value.trim()+'\n'+
-           '2. 모둠원 : '+members.value.trim()+'\n'+
-           '3. 역할분담 : '+roles.value.trim();
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function v(el){return el.value.trim()}
+
+  // 복사할 줄 목록 (첫 줄 모둠명은 굵게)
+  function lines(){
+    var out=[
+      {t:'1. 모둠명 : '+v(team),b:true},
+      {t:'2. 모둠원 : '+v(members)},
+      {t:'3. 역할분담 :'}
+    ];
+    fixed.forEach(function(i){out.push({t:i.dataset.role+' : '+v(i)})});
+    [].forEach.call(extras.children,function(row){
+      var ins=row.querySelectorAll('input');
+      if(v(ins[0])||v(ins[1])) out.push({t:v(ins[0])+' : '+v(ins[1])});
+    });
+    return out;
   }
-  function refresh(){preview.textContent=build()}
+  function plain(L){return L.map(function(l){return l.t}).join('\n')}
+  function html(L){return L.map(function(l){return l.b?'<b>'+esc(l.t)+'</b>':esc(l.t)}).join('<br>')}
+  function refresh(){preview.innerHTML=html(lines())}
+
   function say(text,cls){
     msg.textContent=text;msg.className=cls||'';
     clearTimeout(timer);
     timer=setTimeout(function(){msg.textContent='';msg.className=''},4000);
   }
-  function fallbackCopy(text){
-    var ta=document.createElement('textarea');
-    ta.value=text;ta.setAttribute('readonly','');
-    ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
-    document.body.appendChild(ta);
-    ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+
+  // 서식(굵은 글씨) 포함 복사 - 대체 방법
+  function fallbackCopy(h){
+    var d=document.createElement('div');
+    d.innerHTML=h;d.setAttribute('contenteditable','true');
+    d.style.cssText='position:fixed;top:0;left:0;opacity:0;white-space:pre-wrap';
+    document.body.appendChild(d);
+    var r=document.createRange();r.selectNodeContents(d);
+    var s=window.getSelection();s.removeAllRanges();s.addRange(r);
     var ok=false;
     try{ok=document.execCommand('copy')}catch(e){}
-    document.body.removeChild(ta);
+    s.removeAllRanges();document.body.removeChild(d);
     return ok;
   }
+  function copyRich(h,t){
+    if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
+      var item=new ClipboardItem({
+        'text/html':new Blob([h],{type:'text/html'}),
+        'text/plain':new Blob([t],{type:'text/plain'})
+      });
+      return navigator.clipboard.write([item]).then(function(){return true},function(){return fallbackCopy(h)});
+    }
+    return Promise.resolve(fallbackCopy(h));
+  }
+
   function done(){say('✅ 복사되었습니다! 패들렛에서 붙여넣기 하세요.','ok')}
   function fail(){
     say('⚠️ 자동 복사가 안 됩니다. 아래 미리보기를 길게 눌러 직접 복사해 주세요.','err');
@@ -107,23 +153,32 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:1
   }
 
   $('copy').addEventListener('click',function(){
-    if(!team.value.trim()||!members.value.trim()||!roles.value.trim()){
-      say('⚠️ 비어 있는 칸이 있어요. 모두 입력해 주세요.','err');
-      (!team.value.trim()?team:!members.value.trim()?members:roles).focus();
-      return;
-    }
-    var text=build();
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text)?done():fail()});
-    }else{
-      fallbackCopy(text)?done():fail();
-    }
+    if(!v(team)){say('⚠️ 모둠명을 입력해 주세요.','err');team.focus();return}
+    if(!v(members)){say('⚠️ 모둠원을 입력해 주세요.','err');members.focus();return}
+    var L=lines();
+    copyRich(html(L),plain(L)).then(function(ok){ok?done():fail()});
   });
 
-  $('reset').addEventListener('click',function(){
-    if(!(team.value||members.value||roles.value))return;
+  $('add').addEventListener('click',function(){
+    var row=document.createElement('div');row.className='extra';
+    row.innerHTML='<input type="text" autocomplete="off" placeholder="역할 이름">'+
+      '<input type="text" autocomplete="off" placeholder="이름">'+
+      '<button type="button" class="x" aria-label="이 역할 삭제">✕</button>';
+    extras.appendChild(row);
+    row.firstChild.focus();
+    refresh();
+  });
+  extras.addEventListener('click',function(e){
+    if(e.target.classList.contains('x')){extras.removeChild(e.target.parentNode);refresh()}
+  });
+
+  var resetBtn=$('reset');
+  resetBtn.addEventListener('click',function(){
+    var any=[].some.call(document.querySelectorAll('.card input'),function(i){return i.value});
+    if(!any&&!extras.children.length)return;
     if(this.dataset.arm==='1'){
-      team.value=members.value=roles.value='';
+      [].forEach.call(document.querySelectorAll('.card input'),function(i){i.value=''});
+      extras.innerHTML='';
       this.dataset.arm='0';this.textContent='지우기';refresh();say('');
     }else{
       var b=this;b.dataset.arm='1';b.textContent='한 번 더 누르면 지워져요';
@@ -131,7 +186,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:1
     }
   });
 
-  [team,members,roles].forEach(function(el){el.addEventListener('input',refresh)});
+  document.querySelector('.card').addEventListener('input',refresh);
   refresh();
 })();
 </script>
